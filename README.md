@@ -2,57 +2,75 @@
 
 ## About
 
-USB-PWM-FAN-CONTROLLER is an Arduino-powered PWM fan controller that allows flexible control over connected fans. It can operate in two modes:
+USB-PWM-FAN-CONTROLLER is a desktop application that provides a graphical interface to control PWM fan speed via an Arduino-based controller.
 
-* **Manual Mode** – Users can directly set fan speed.
-* **Sensor Mode** – The controller mimics the behavior of a selected motherboard fan sensor, adjusting fan speed automatically based on temperature readings.
+The Arduino handles all low-level communication with the fan hardware. This application communicates with the Arduino over USB and sends target PWM values, which the Arduino then applies to the fan.
+
+## Architecture
+
+* **GUI Application (this project)**
+  Sends PWM values and control commands to the Arduino via USB.
+
+* **Arduino Firmware (separate project)**
+  Receives commands from the GUI and generates the PWM signal for the fan.
 
 ## Features
 
-* USB-powered operation
-* PWM fan speed control
-* Dual operating modes (Manual / Sensor-based)
-* Adjustable fan curves (in sensor mode)
-* Compact and customizable design
+* Simple and intuitive graphical interface
+* Real-time PWM control
+* Manual fan speed adjustment
+* USB serial communication with Arduino
+* Lightweight and easy to use
 
 ## How It Works
 
-The controller uses an Arduino microcontroller to generate PWM signals that regulate fan speed. In sensor mode, it reads temperature data (from a motherboard or external sensor) and dynamically adjusts the PWM output to match desired cooling behavior.
+1. The Arduino is connected to the PC via USB.
+2. The GUI establishes a serial connection to the Arduino.
+3. The user sets a desired fan speed in the GUI.
+4. The application sends the PWM value to the Arduino.
+5. The Arduino updates the fan speed accordingly.
 
-## Hardware Requirements
+## Requirements
 
-* Arduino board (e.g., Uno, Nano, etc.)
-* PWM-compatible fan(s)
-* USB power source
-* Temperature sensor or motherboard interface (optional for sensor mode)
-* Supporting components (resistors, wires, etc.)
+### Hardware
 
-## Software Requirements
+* Arduino board (connected via USB)
+* PWM-compatible fan
+* Properly flashed Arduino firmware (see related project)
 
-* Arduino IDE
-* Required libraries (if applicable)
+### Software
+
+* This GUI application
+* Arduino IDE (for uploading firmware to the Arduino)
+* USB drivers (if required for your board)
 
 ## Setup
 
-1. Connect the PWM fan to the controller.
-2. Wire the Arduino according to the circuit design.
-3. Upload the firmware using the Arduino IDE.
-4. Select the desired mode:
-
-   * Manual control via input (e.g., potentiometer or software)
-   * Sensor-based control via temperature input
+1. Upload the corresponding firmware to your Arduino.
+2. Connect the Arduino to your PC via USB.
+3. Launch the GUI application.
+4. Select the correct serial (COM) port.
+5. Start controlling your fan speed.
 
 ## Usage
 
-* In **Manual Mode**, adjust fan speed directly.
-* In **Sensor Mode**, the system automatically adjusts fan speed based on temperature readings, mimicking motherboard fan curves.
+* Adjust the slider or input field to set the desired PWM value.
+* The value is sent instantly to the Arduino.
+* The fan speed updates in real time.
+
+## Notes
+
+* This application does **not** directly control the fan hardware.
+* All hardware-level PWM generation is handled by the Arduino.
+* No external USB power supply is required beyond the Arduino's USB connection.
 
 ## Future Improvements
 
-* OLED/LCD display for real-time monitoring
-* Software interface for configuration
-* Multiple fan channel support
-* Improved sensor compatibility
+* Fan curve profiles
+* Temperature-based automation
+* Device auto-detection
+* Multi-device support
+* Logging and monitoring
 
 ## License
 
@@ -60,7 +78,7 @@ This project is open-source and available under the MIT License.
 
 ## Contributing
 
-Contributions are welcome! Feel free to open issues or submit pull requests.
+Contributions, issues, and feature requests are welcome!
 
 ## Author
 
